@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 import { FAQ, RESTAURANT_POINTS, ROOM_OPTIONS, STAY } from "@/lib/content";
 import { photos } from "@/lib/photos";
+import { HALLS } from "@/lib/halls";
 import { requestBooking } from "./actions";
 import { liveRooms } from "@/lib/live-content";
 
@@ -129,6 +130,22 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </ButtonLink>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      {/* Event halls */}
+      <section id="halls" className="py-16 md:py-28">
+        <Container>
+          <SectionHeading eyebrow="Events" title="Two halls for your occasion" lead="Contact reception for availability, arrangements and rates." />
+          <ul className="mt-7 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+            {HALLS.map(hall => (
+              <li key={hall.id} className="rounded-3xl border border-border bg-surface p-6 md:p-8">
+                <h3 className="font-display text-2xl">{hall.name}</h3>
+                <p className="mt-3 text-muted">{hall.description}</p>
+              </li>
+            ))}
+          </ul>
+          <ButtonLink href="/contact" variant="secondary" className="mt-6">Contact reception <ArrowRight aria-hidden /></ButtonLink>
         </Container>
       </section>
 

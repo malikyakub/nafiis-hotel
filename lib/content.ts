@@ -122,5 +122,5 @@ export const FAQ: Faq[] = [
   { question: "When is checkout?", answer: "Checkout is at 11:00 AM on your departure date." },
   { question: "What is included?", answer: "5G Wi-Fi, TV, air conditioning and parking are complimentary. Food and laundry are charged separately." },
   { question: "Is a deposit required?", answer: "A refundable deposit of 100 is required. Ask reception about the currency and refund conditions." },
-  { question: "Are event halls available?", answer: "There are two halls for seminars, parties, weddings and graduations. Ask reception about availability and rates." },
+  { question: "Are event halls available?", answer: "The smaller seminar hall is for seminars and meetings. The main hall is for graduations, parties and weddings. Ask reception about availability and rates." },
 ];
