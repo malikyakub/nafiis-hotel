@@ -9,7 +9,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[\d\s-]{7,20}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-const ROOM_TYPES = new Set(["any", "ocean", "garden", "family"]);
+const ROOM_TYPES = new Set(["any", "single", "double", "vip"]);
 const MAX_GUESTS = 6;
 const MAX_NIGHTS = 60;
 
@@ -38,6 +38,7 @@ export async function requestBooking(_prev: FormState, formData: FormData): Prom
   if (!TIME_RE.test(values.check_in_time) || !TIME_RE.test(values.check_out_time)) {
     return { error: "Choose your check-in and check-out times.", values };
   }
+  if (values.check_out_time !== "11:00") return { error: "Check-out is at 11:00 AM on your departure date.", values };
   const checkIn = Date.parse(`${values.check_in}T00:00:00Z`);
   const checkOut = Date.parse(`${values.check_out}T00:00:00Z`);
   // Allow yesterday (UTC) so a guest's "today" in Mogadishu (UTC+3) is never rejected.

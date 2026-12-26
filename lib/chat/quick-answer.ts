@@ -31,12 +31,12 @@ export async function quickAnswer(question: string): Promise<Reply | null> {
   if (!intent) return null;
   const guide = (reply: string): Reply => ({ reply, source: "hotel-guide" });
   switch (intent) {
-    case "greeting": return guide("Welcome to Nafiis! Ask me about room prices, guest capacity, the menu, our location, or how to book and pay.");
+    case "greeting": return guide("Welcome to Hotel Wardheere! Ask me about rooms, amenities, or booking.");
     case "private": return guide("For your booking or payment status, sign in and open your own bookings, or use your private checkout link. Reception can help if you booked without an account. I cannot access personal booking, payment or identity records in chat.");
     case "booking": return guide("Choose Book a room on the homepage, select your dates, room type and guest details, then continue to payment. An account is optional. A request becomes confirmed only after staff review; I cannot reserve or confirm a room in chat.");
     case "payment": return guide("After submitting a booking request, open its payment screen for the current EVC Plus or eDahab instructions and upload your receipt there. Staff review payment before confirming the booking. Blockchain proof is handled by authorized staff; do not send cryptocurrency, wallet keys or payment proofs in chat.");
-    case "policy": return guide("Please contact reception to confirm check-in/check-out times, early arrival, cancellation or refund terms for your stay. I do not have approved policy details to quote here.");
-    case "amenities": return guide("The hotel website lists Wi-Fi, air conditioning, daily housekeeping and room service. Airport pickup is available on request; reception can confirm arrangements and any charges.");
+    case "policy": return guide("Check-out is at 11:00 AM on your departure date. Ask reception about cancellation and deposit refund conditions.");
+    case "amenities": return guide("5G Wi-Fi, TV, air conditioning and parking are complimentary. Food and laundry are available for an additional charge.");
     case "availability": return guide("Use Book a room and select your dates and guest count to check live availability and the final price. A room-price listing in chat does not guarantee a room is available, and I cannot hold or confirm it here.");
   }
   try {
@@ -59,15 +59,19 @@ export async function quickAnswer(question: string): Promise<Reply | null> {
     const settings = await publicData<{ name: string; address: string | null; phone: string | null; email: string | null } | null>("settings", async () => {
       const { data, error } = await database().from("hotel_settings").select("name,address,phone,email").limit(1).abortSignal(AbortSignal.timeout(4000));
       if (error) throw new Error("Public hotel details lookup failed.");
-      return data?.[0] || null;
+      const settings = data?.[0];
+      return /wardheere/i.test(settings?.name || "") ? settings : null;
     });
     if (intent === "location") {
       if (settings?.address?.trim()) return { reply: `${settings.name || brand.name} is located at ${settings.address}. Use Contact and directions on the website for more details.`, source: "database" };
-      return guide(`${brand.name} Hotel is on ${brand.contact.street}, ${brand.contact.district}, ${brand.city}, ${brand.contact.country}.`);
+      return guide(`${brand.name} is located at ${brand.contact.street}, ${brand.city}, ${brand.contact.country}.`);
     }
-    return { reply: `Contact reception at ${settings?.phone?.trim() || brand.contact.phone}, or email ${settings?.email?.trim() || brand.contact.email}.`, source: settings?.phone?.trim() && settings?.email?.trim() ? "database" : "hotel-guide" };
+    const contact = [settings?.phone?.trim(), settings?.email?.trim()].filter(Boolean).join(" or ");
+    return contact ? { reply: `Contact reception at ${contact}.`, source: "database" } : guide(`Contact reception at ${brand.contact.phone}.`);
   } catch {
     logError("chat.public-data", new Error("Public hotel information unavailable."));
+    if (intent === "location") return guide(`${brand.name} is located at ${brand.contact.street}, ${brand.city}, ${brand.contact.country}.`);
+    if (intent === "contact") return guide(`Contact reception at ${brand.contact.phone}.`);
     // Never invent a price, use stale data, or wait for slow inference on a failed lookup.
     return guide("I cannot read the latest hotel information right now. Please check Rooms or Dining on the website, or contact reception. I cannot quote a current price until the database is available.");
   }

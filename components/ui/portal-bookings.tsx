@@ -152,7 +152,7 @@ export function PortalBookings({ role, refreshSignal = 0, initialView }: {
   }
 
   const statusAction = (booking: Booking) =>
-    staff && ["confirmed", "checked_in"].includes(booking.status) ? (
+    staff && booking.status === "checked_in" ? <ButtonLink size="sm" variant="secondary" href={`/${role === "admin" ? "admin" : "reception"}/billing?booking=${booking.id}`}><LogOut aria-hidden />Guest bill</ButtonLink> : staff && booking.status === "confirmed" ? (
       <Button
         size="sm"
         variant="secondary"
@@ -245,6 +245,7 @@ export function PortalBookings({ role, refreshSignal = 0, initialView }: {
                 ...(selected.created_at ? [{ label: "Booked", value: formatDateTime(selected.created_at) }] : []),
               ]}
             />
+            {staff && <ButtonLink variant="secondary" size="sm" href={`/${role === "admin" ? "admin" : "reception"}/billing?booking=${selected.id}`}>Guest bill and halls</ButtonLink>}
             {selected.cancellation_reason && <Alert status="warning" title="Cancelled">{selected.cancellation_reason}</Alert>}
             {role === "guest" && selected.status === "cancelled" && selected.cancellation_reason === ROOM_TAKEN_REASON && (
               <ButtonLink href={roomTakenHref(selected)}>Choose another room</ButtonLink>

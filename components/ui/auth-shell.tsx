@@ -29,7 +29,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="flex w-full max-w-96 flex-col gap-7">
           <Link
             href="/"
-            aria-label="Nafiis Hotel, home"
+            aria-label="Hotel Wardheere, home"
             className="self-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           >
             <BrandMark size="md" />

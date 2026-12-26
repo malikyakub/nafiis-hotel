@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 import { MessageCircle, Send, X, RotateCcw, LoaderCircle } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { brand } from "@/lib/brand";
 
 type Message = { role: "user" | "assistant"; text: string };
-const welcome: Message = { role: "assistant", text: "Welcome to Nafiis. I’m your AI hotel assistant. Ask me about the hotel, how to book, or how payment review works." };
+const welcome: Message = { role: "assistant", text: "Welcome to Hotel Wardheere. Ask me about the hotel or how to book." };
 
 export function HotelChat() {
   const pathname = usePathname();
@@ -70,11 +69,11 @@ export function HotelChat() {
   return (
     <div className="fixed right-3 bottom-4 z-40 sm:right-6 sm:bottom-6">
       {open && (
-        <section id="hotel-chat" role="dialog" aria-label="Ask Nafiis hotel assistant" aria-modal="false"
+        <section id="hotel-chat" role="dialog" aria-label="Hotel Wardheere assistant" aria-modal="false"
           onKeyDown={event => { if (event.key === "Escape") close(); }}
           className="mb-3 flex h-[min(620px,calc(100dvh-110px))] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
           <header className="flex items-center justify-between gap-2 bg-brand px-4 py-3 text-white">
-            <div><h2 className="font-semibold">Ask Nafiis</h2><p className="text-xs text-white/80">AI hotel assistant</p></div>
+            <div><h2 className="font-semibold">Ask Wardheere</h2><p className="text-xs text-white/80">AI hotel assistant</p></div>
             <div className="flex gap-1">
               <Button variant="ghost-light" size="sm" aria-label="Start a new chat" title="Start a new chat" disabled={busy} onClick={() => void newChat()} className="px-2"><RotateCcw aria-hidden /></Button>
               <Button variant="ghost-light" size="sm" aria-label="Close hotel assistant" onClick={close} className="px-2"><X aria-hidden /></Button>
@@ -87,7 +86,7 @@ export function HotelChat() {
           {messages.length === 1 && <div className="flex flex-wrap gap-2 px-4 pb-3">{["Room prices", "Restaurant menu", "How do I book?"].map(question => <Button key={question} size="sm" variant="secondary" disabled={busy} onClick={() => void send(question)} className="text-xs">{question}</Button>)}</div>}
           <div className="flex flex-wrap gap-2 border-t border-border px-4 py-2">
             <ButtonLink href="/#book" size="sm" variant="ghost" onClick={close}>Book a room</ButtonLink>
-            <a href={`tel:${brand.contact.phoneHref}`} className="self-center rounded-full px-2 text-xs font-medium text-brand underline underline-offset-4">Call reception</a>
+            <a href="/contact" className="self-center rounded-full px-2 text-xs font-medium text-brand underline underline-offset-4">Contact</a>
           </div>
           <form onSubmit={submit} className="border-t border-border p-3">
             {error && <p role="alert" className="mb-2 text-xs text-danger">{error}</p>}
@@ -99,7 +98,7 @@ export function HotelChat() {
           </form>
         </section>
       )}
-      <div ref={launcher} className="flex justify-end"><Button aria-expanded={open} aria-controls="hotel-chat" onClick={() => setOpen(!open)} className="shadow-lg"><MessageCircle aria-hidden />Ask Nafiis</Button></div>
+      <div ref={launcher} className="flex justify-end"><Button aria-expanded={open} aria-controls="hotel-chat" onClick={() => setOpen(!open)} className="shadow-lg"><MessageCircle aria-hidden />Ask Wardheere</Button></div>
     </div>
   );
 }

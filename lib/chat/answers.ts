@@ -8,7 +8,7 @@ export function classifyQuestion(message: string): QuickIntent | null {
   if (/\b(pay(?:ment|ments)?|evc|edahab|receipt|crypto|blockchain)\b/.test(text)) return "payment";
   if (/\b(book(?:ing)?|reserve|reservation)\b/.test(text)) return "booking";
   if (/\b(phone|call|contact|email|telephone|reception number)\b/.test(text)) return "contact";
-  if (/\b(where|location|address|located|directions)\b/.test(text) && /\b(hotel|nafiis|you|location|address)\b/.test(text)) return "location";
+  if (/\b(where|location|address|located|directions)\b/.test(text) && /\b(hotel|wardheere|you|location|address)\b/.test(text)) return "location";
   if (/\b(wi[ -]?fi|internet|amenities|air conditioning|housekeeping|room service|airport pickup)\b/.test(text)) return "amenities";
   if (/\b(menu|food|restaurant|breakfast|lunch|dinner|coffee|tea|shaah|canjeero|bariis|suqaar|baasto|juice|fish)\b/.test(text)) return "menu";
   if (/\b(rooms?|suites?|nightly|rates?|prices?|cost|capacity|guests?|ocean|garden|family)\b/.test(text)) return "rooms";
@@ -18,14 +18,14 @@ export function classifyQuestion(message: string): QuickIntent | null {
 
 export type RoomRow = { name: string; booking_code: string | null; base_price: number | string; capacity: number };
 export type MenuRow = { name: string; category: string; price: number | string };
-const dollars = (value: number | string) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(Number(value));
+const dollars = (value: number | string) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(Number(value));
 
 export function roomAnswer(rows: RoomRow[], question: string) {
   const text = question.toLowerCase();
   const specific = rows.filter(row => (row.booking_code && new RegExp(`\\b${row.booking_code}\\b`).test(text)) || text.includes(row.name.toLowerCase()));
   const selected = specific.length ? specific : rows;
   if (!selected.length) return "There are no active room types listed right now. Please contact reception.";
-  return `Current listed base rates:\n${selected.map(row => `${row.name}: ${dollars(row.base_price)} per night, up to ${row.capacity} guests.`).join("\n")}\n\nUse Book a room to check dates and the final booking total. These rates do not confirm availability.`;
+  return `Current listed base rates:\n${selected.map(row => `${row.name}: ${["single", "double", "vip"].includes(row.booking_code || "") ? "$" : ""}${dollars(row.base_price)} per night, up to ${row.capacity} guests.`).join("\n")}\n\nUse Book a room to check dates and the final booking total. These rates do not confirm availability.`;
 }
 
 export function menuAnswer(rows: MenuRow[], question: string) {

@@ -54,7 +54,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-page items-center justify-between gap-3 px-4 py-3 md:px-10 md:py-4">
         <Link
           href="/"
-          aria-label="Nafiis Hotel, home"
+          aria-label="Hotel Wardheere, home"
           className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <BrandMark size="sm" tone={clear ? "reversed" : "color"} />
