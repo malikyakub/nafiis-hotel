@@ -18,7 +18,7 @@ export function formatDateTime(value: string | null | undefined) {
 
 export function formatMoney(amount: unknown) {
   const n = Number(amount);
-  return Number.isFinite(n) ? `$${n.toFixed(2)}` : "—";
+  return Number.isFinite(n) ? n.toFixed(2) : "—";
 }
 
 /** "pending_payment" → "Pending payment". */

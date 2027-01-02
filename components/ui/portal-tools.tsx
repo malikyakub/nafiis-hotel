@@ -16,8 +16,8 @@ import { Field } from "./field";
 export type Stay = { check_in: string; check_out: string };
 
 // Check-in and check-out with the site's calendar (date only). Calls onSubmit with a valid range.
-export function StayRangeForm({ onSubmit, busy, submitLabel, minDate, children }: {
-  onSubmit: (stay: Stay) => void; busy?: boolean; submitLabel: string; minDate?: string; children?: React.ReactNode;
+export function StayRangeForm({ onSubmit, busy, submitLabel, minDate, children, startLabel = "Check-in", endLabel = "Check-out" }: {
+  onSubmit: (stay: Stay) => void; busy?: boolean; submitLabel: string; minDate?: string; children?: React.ReactNode; startLabel?: string; endLabel?: string;
 }) {
   const showAlert = useAlert();
   const [today] = useState(() => hotelToday());
@@ -27,19 +27,19 @@ export function StayRangeForm({ onSubmit, busy, submitLabel, minDate, children }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!checkIn || !checkOut) { showAlert({ status: "danger", message: "Choose check-in and check-out dates.", durationMs: null }); return; }
-    if (checkOut.date <= checkIn.date) { showAlert({ status: "danger", message: "Check-out must be after check-in.", durationMs: null }); return; }
+    if (!checkIn || !checkOut) { showAlert({ status: "danger", message: `Choose ${startLabel.toLowerCase()} and ${endLabel.toLowerCase()} dates.`, durationMs: null }); return; }
+    if (checkOut.date <= checkIn.date) { showAlert({ status: "danger", message: `${endLabel} must be after ${startLabel.toLowerCase()}.`, durationMs: null }); return; }
     onSubmit({ check_in: checkIn.date, check_out: checkOut.date });
   }
 
   return (
     <form onSubmit={submit} className="flex flex-wrap items-start gap-3">
       <div className="w-full sm:w-56">
-        <DateTimeField dateOnly label="Check-in" name="check_in" icon={CalendarDays} value={checkIn} minDate={earliest}
+        <DateTimeField dateOnly label={startLabel} name="check_in" icon={CalendarDays} value={checkIn} minDate={earliest}
           onChange={(value) => { setCheckIn(value); if (!checkOut || checkOut.date <= value.date) setCheckOut({ date: addDays(value.date, 1), time: "" }); }} />
       </div>
       <div className="w-full sm:w-56">
-        <DateTimeField dateOnly label="Check-out" name="check_out" icon={CalendarCheck} value={checkOut} rangeStart={checkIn?.date} align="end"
+        <DateTimeField dateOnly label={endLabel} name="check_out" icon={CalendarCheck} value={checkOut} rangeStart={checkIn?.date} align="end"
           minDate={checkIn ? addDays(checkIn.date, 1) : addDays(earliest, 1)} onChange={setCheckOut} />
       </div>
       {children}
@@ -84,9 +84,22 @@ const REPORT_LABELS: [key: string, label: string, money?: boolean][] = [
   ["arrivals", "Arrivals"],
   ["departures", "Departures"],
   ["cancelled_arrivals", "Cancelled bookings"],
-  ["booking_value_usd", "Booking value", true],
-  ["approved_payments_usd", "Approved payments", true],
-  ["food_order_value_usd", "Restaurant orders", true],
+  ["booking_value_usd", "Room booking value by arrival", true],
+  ["food_order_value_usd", "Restaurant orders recorded", true],
+  ["hall_booked", "Hall charges booked", true],
+  ["hall_cancelled_adjustment", "Hall cancellations and replaced charges", true],
+  ["hall_net_change", "Net hall charge change", true],
+  ["room_approved_payments", "Approved room payments", true],
+  ["stay_payments", "Staff-recorded stay payments, including halls", true],
+  ["hall_payments", "Hall-only payments", true],
+  ["payment_reversals", "Payment reversals", true],
+  ["hall_payment_reversals", "Of which hall-only reversals", true],
+  ["stay_payment_reversals", "Of which stay reversals", true],
+  ["net_external_payments", "Net payments after reversals", true],
+  ["deposit_collected", "Deposits collected", true],
+  ["deposit_refunded", "Deposits refunded", true],
+  ["deposit_applied", "Deposits applied to existing bills", true],
+  ["deposit_new_charge", "New charges paid from deposits", true],
   ["active_rooms", "Active rooms"],
   ["receptionists", "Receptionists"],
 ];
@@ -94,7 +107,7 @@ const REPORT_LABELS: [key: string, label: string, money?: boolean][] = [
 export function PortalReports() {
   const showAlert = useAlert();
   const [busy, setBusy] = useState(false);
-  const [report, setReport] = useState<Record<string, number> | null>(null);
+  const [report, setReport] = useState<Record<string, number | string | null> | null>(null);
 
   async function run(stay: Stay) {
     setBusy(true);
@@ -108,8 +121,10 @@ export function PortalReports() {
 
   return (
     <div className="flex flex-col gap-5">
-      <StayRangeForm onSubmit={run} busy={busy} submitLabel="View report" minDate="2024-01-01" />
+      <StayRangeForm onSubmit={run} busy={busy} submitLabel="View report" minDate="2024-01-01" startLabel="From date" endLabel="Until date (exclusive)" />
       {report && (
+        <>
+        <p className="text-sm text-muted">The start date is included and the end date is excluded, in hotel local time. Hall charges and cancellations are shown when recorded. Payments and deposits are separate movements. {report.currency ? `Currency: ${report.currency}.` : "Currency has not been configured."}</p>
         <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {REPORT_LABELS.map(([key, label, money]) => (
             <Card key={key} className="flex flex-col gap-1 p-5">
@@ -118,6 +133,7 @@ export function PortalReports() {
             </Card>
           ))}
         </dl>
+        </>
       )}
     </div>
   );

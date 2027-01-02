@@ -158,7 +158,7 @@ export function QuickBooking({ action, rooms, className, initialStay, notice, in
             {step === 2 && (
               <span className="truncate">
                 <span className="font-medium text-foreground">
-                  {checkIn && shortDate(checkIn.date)} – {checkOut && shortDate(checkOut.date)}
+                  {checkIn && `${shortDate(checkIn.date)} ${checkIn.time}`} – {checkOut && `${shortDate(checkOut.date)} ${checkOut.time}`}
                 </span>{" "}
                 · {nights} {nights === 1 ? "night" : "nights"} · {guestsLabel} · {roomLabel}
               </span>

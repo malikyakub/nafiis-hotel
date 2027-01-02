@@ -20,6 +20,7 @@ export const PORTALS: Record<Portal, { name: string; home: string; roleLabel: st
         { label: "Availability", href: "/admin/bookings/availability" },
       ] },
       { label: "Payments", icon: CreditCard, children: [
+        { label: "Guest bill and halls", href: "/admin/billing" },
         { label: "Review queue", href: "/admin/payments/queue" },
         { label: "History", href: "/admin/payments/history" },
       ] },
@@ -27,6 +28,7 @@ export const PORTALS: Record<Portal, { name: string; home: string; roleLabel: st
         { label: "Rooms", href: "/admin/rooms" },
         { label: "Room types & prices", href: "/admin/rooms/types" },
       ] },
+      { label: "Hall customers", icon: CalendarDays, href: "/admin/halls" },
       { label: "Restaurant", icon: UtensilsCrossed, children: [
         { label: "Menu", href: "/admin/restaurant/menu" },
         { label: "Orders", href: "/admin/restaurant/orders" },
@@ -52,6 +54,8 @@ export const PORTALS: Record<Portal, { name: string; home: string; roleLabel: st
       { label: "Walk-in", icon: UserPlus, href: "/reception/walk-in" },
       { label: "Availability", icon: Search, href: "/reception/availability" },
       { label: "Payments", icon: CreditCard, href: "/reception/payments" },
+      { label: "Guest bill and halls", icon: CreditCard, href: "/reception/billing" },
+      { label: "Hall customers", icon: CalendarDays, href: "/reception/halls" },
       { label: "Rooms", icon: BedDouble, href: "/reception/rooms" },
     ],
   },

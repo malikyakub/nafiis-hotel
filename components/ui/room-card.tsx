@@ -30,7 +30,7 @@ export function RoomCard({ room }: { room: Room }) {
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-border px-1 pt-3">
         <p className="text-sm text-muted">
-          From <strong className="text-[17px] font-semibold text-foreground">{usd(room.price)}</strong> / night
+          {room.price === null ? "Contact reception for rates" : <>From <strong className="text-[17px] font-semibold text-foreground">{usd(room.price)}</strong> / night</>}
         </p>
         <ButtonLink href={`/rooms/${room.slug}`} variant="secondary" size="sm" aria-label={`View the ${room.name}`}>
           View

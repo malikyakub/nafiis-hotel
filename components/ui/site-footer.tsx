@@ -1,13 +1,11 @@
-import { ArrowUp, Mail, MapPin, Phone, Plane, type LucideIcon } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { brand } from "@/lib/brand";
 import { liveContact } from "@/lib/live-content";
 import { ROOMS } from "@/lib/content";
 import { BrandMark } from "./brand-mark";
 import { ButtonLink } from "./button";
 import { Container } from "./container";
 
-const { contact } = brand;
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -46,8 +44,7 @@ export async function SiteFooter() {
     { icon: MapPin, text: live.address },
     { icon: Phone, text: live.phone, href: `tel:${live.phoneHref}` },
     { icon: Mail, text: live.email, href: `mailto:${live.email}` },
-    { icon: Plane, text: `${contact.airportMinutes} min from Aden Adde International` },
-  ];
+  ].filter(item => item.text);
   return (
     <footer className="lattice bg-foreground pt-14 pb-8 text-white md:pt-20">
       <Container>
@@ -56,17 +53,17 @@ export async function SiteFooter() {
           <div className="flex flex-col gap-4">
             <BrandMark size="md" tone="reversed" />
             <p className="max-w-96 text-[15px] leading-[23px] text-white/70">
-              {brand.name} is {brand.meaning}. Rooms, dining and a warm welcome in {brand.city}.
+              Rooms, dining and event halls at Hotel Wardheere.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/#book" variant="solid-light">
               Book a room
             </ButtonLink>
-            <ButtonLink href={`tel:${live.phoneHref}`} variant="ghost-light">
+            {live.phoneHref && <ButtonLink href={`tel:${live.phoneHref}`} variant="ghost-light">
               <Phone aria-hidden />
               Call reception
-            </ButtonLink>
+            </ButtonLink>}
           </div>
         </div>
 
@@ -102,7 +99,7 @@ export async function SiteFooter() {
 
         <div className="flex flex-col-reverse justify-between gap-4 border-t border-white/12 pt-6 text-[13px] leading-[18px] text-white/55 sm:flex-row sm:items-center">
           <span>
-            © {new Date().getFullYear()} Nafiis Hotel · {brand.city}, {contact.country}
+            © {new Date().getFullYear()} Hotel Wardheere
           </span>
           <a href="#" className={`${LINK} flex items-center gap-1.5 text-[13px]`}>
             Back to top

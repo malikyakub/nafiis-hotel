@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: `${brand.name} · ${brand.tagline}`,
     template: `%s · ${brand.name}`,
   },
-  description: `${brand.name}, a hotel in ${brand.city}. Sea-facing rooms, a restaurant that cooks to order, and easy online booking.`,
+  description: `${brand.name} offers rooms, dining and event halls.`,
 };
 
 export const viewport: Viewport = {

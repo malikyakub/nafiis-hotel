@@ -1,4 +1,5 @@
 "use client";
+import { brand } from "@/lib/brand";
 import { MAX_RECEIPT_BYTES } from "@/lib/upload-limits";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export function GuestPayment({id}:{id:string}) {
    setNotice("Screenshot submitted. Your room is now reserved while the hotel administrator verifies your payment.");setVersion(v=>v+1);
   }catch(e){setError(e instanceof Error?e.message:"Upload failed.");}finally{setBusy(false);}
  }
- const b=data?.booking;const settings=data?.settings;const payment=one(b?.payment_submissions);const proof=one(b?.booking_proofs);
+ const b=data?.booking;const settings=data?.settings ? {...data.settings, phone: data.settings.phone?.trim() || brand.contact.phone} : undefined;const payment=one(b?.payment_submissions);const proof=one(b?.booking_proofs);
  const remaining=b?Math.max(0,Math.ceil((Date.parse(b.payment_expires_at)-clock.now)/1000)):0;
  const expired=data?.code==="expired"||(b?.status==="pending_payment"&&remaining<=0);
  return <div className="mx-auto max-w-3xl space-y-6">

@@ -15,9 +15,9 @@
   --muted: #5a6470; /* secondary text */
   --border: #e4dacb; /* hairlines, card edges */
   --border-strong: #948876; /* input and control outlines (3:1 on surface) */
-  --brand: #0e4a68; /* Indian Ocean blue */
+  --brand: #080c50;
   --brand-foreground: #ffffff;
-  --accent: #b03f28; /* coral stone: eyebrows, lozenge */
+  --accent: #805a00;
   --sand-dark: #ece4d6; /* photo placeholders */
 
   --success: #1c6b45;

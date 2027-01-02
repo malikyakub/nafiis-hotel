@@ -76,7 +76,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
                   <IconBubble icon={CalendarDays} />
                   <div>
                     <dt className="text-xs text-muted">Check-in</dt>
-                    <dd>From {DEMO.checkIn}</dd>
+                    <dd>Choose your arrival time</dd>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -96,7 +96,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
               <div>
                 <p className="text-sm text-muted">From</p>
                 <p className="font-display text-[40px] leading-[46px]">
-                  {usd(room.price)} <span className="font-sans text-base text-muted">/ night</span>
+                  {room.price === null ? "Contact reception for rates" : <>{usd(room.price)} <span className="font-sans text-base text-muted">/ night</span></>}
                 </p>
               </div>
               <p className="text-[15px] leading-[22px] text-muted">{room.specs}</p>
@@ -105,10 +105,10 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
                   Book this room
                   <ArrowRight aria-hidden />
                 </ButtonLink>
-                <ButtonLink href={`tel:${contact.phoneHref}`} variant="ghost">
+                {contact.phoneHref && <ButtonLink href={`tel:${contact.phoneHref}`} variant="ghost">
                   <Phone aria-hidden />
                   Call reception
-                </ButtonLink>
+                </ButtonLink>}
               </div>
               <p className="border-t border-border pt-4 text-[13px] leading-[18px] text-muted">
                 No account needed. Pay with EVC Plus or eDahab within 24 hours.
@@ -121,7 +121,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
       <section className="border-t border-border bg-surface py-16 md:py-24">
         <Container className="flex flex-col gap-10">
           <Reveal>
-            <SectionHeading eyebrow="Also at Nafiis" title="Other rooms" />
+            <SectionHeading eyebrow="Hotel Wardheere" title="Other rooms" />
           </Reveal>
           <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {others.map((other, index) => (

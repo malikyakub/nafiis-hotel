@@ -10,13 +10,13 @@ import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/cn";
-import { ROOMS, SHARED_AMENITIES, usd } from "@/lib/content";
+import { SHARED_AMENITIES, usd } from "@/lib/content";
 import { photos } from "@/lib/photos";
 import { liveRooms } from "@/lib/live-content";
 
 export const metadata: Metadata = {
   title: "Rooms",
-  description: "Ocean rooms, garden rooms and family suites in the heart of Mogadishu.",
+  description: "Single, double and VIP rooms at Hotel Wardheere.",
 };
 
 export default async function RoomsPage() {
@@ -26,9 +26,10 @@ export default async function RoomsPage() {
       <PageHero
         photo={photos.oceanRoom}
         eyebrow="Rooms"
-        title="Three ways to stay by the ocean"
-        lead="Sea views for working trips, quiet courtyard rooms for longer stays, and a suite with space for the whole family."
+        title="Choose your room"
+        lead="Single, double and VIP double rooms are available."
       />
+      <Container><p className="pt-4 text-sm text-muted">Room photos are illustrative and do not show the hotel’s actual rooms.</p></Container>
 
       {/* One row per room type, photo alternating sides. */}
       <section className="py-16 md:py-28">
@@ -70,7 +71,7 @@ export default async function RoomsPage() {
                 </ul>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border pt-5">
                   <p className="text-sm text-muted">
-                    From <strong className="text-xl font-semibold text-foreground">{usd(room.price)}</strong> / night
+                    {room.price === null ? "Contact reception for rates" : <>From <strong className="text-xl font-semibold text-foreground">{usd(room.price)}</strong> / night</>}
                   </p>
                   <div className="flex gap-2">
                     <ButtonLink href={`/rooms/${room.slug}`} variant="secondary">
